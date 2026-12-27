@@ -5,7 +5,8 @@ NOTES_FILE = Path.home() / ".notes.json"
 
 
 def load(path=NOTES_FILE):
-    return json.loads(Path(path).read_text())
+    text = Path(path).read_text().strip() if Path(path).exists() else ""
+    return json.loads(text) if text else []
 
 
 def save(notes, path=NOTES_FILE):
